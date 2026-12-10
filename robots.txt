@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maratadylbekov624-sudo.github.io/sitemap.xml
