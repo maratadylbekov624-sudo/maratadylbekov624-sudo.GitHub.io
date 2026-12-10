@@ -31,7 +31,7 @@
    PICTURE: портрет в движении на синем фоне на весь первый экран; работы разложены по папкам-направлениям
    COLOUR+TYPE: кобальт, белый, красный акцент УТРК; Inter — один шрифт, минимализм
    LAYOUT: синий экран → обучение длиною в жизнь → направления → работы по разделам → путь → навыки → контакты */
-:root{color-scheme:light dark;--blue:#2350d6;--deep:#142f86;--red:#d4203a;--bg:light-dark(#ffffff,#0d1226);--soft:light-dark(#f1f4fd,#151c38);--ink:light-dark(#111628,#eef1fb);--mute:light-dark(#545b73,#a8b0cc);--line:light-dark(#d9def0,#283158);--link:light-dark(#2350d6,#8fa9ff)}
+:root{color-scheme:light dark;--blue:#2457e6;--deep:#1a3fb8;--red:#d4203a;--grad:linear-gradient(115deg,#3a5cf5 0%,#4a8ff0 55%,#5ed3ee 100%);--gradd:linear-gradient(115deg,#2b4ee6 0%,#3b7fe6 100%);--bg:light-dark(#ffffff,#0d1226);--soft:light-dark(#eef2fc,#151c38);--ink:light-dark(#111628,#eef1fb);--mute:light-dark(#545b73,#a8b0cc);--line:light-dark(#d9def0,#283158);--link:light-dark(#2350d6,#8fa9ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -47,7 +47,7 @@ a{color:inherit}
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(10px);color:#fff}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,#0a4fc4 92%,transparent);backdrop-filter:blur(10px);color:#fff}
 .nav .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
 .logo{font:700 15px Inter,sans-serif;text-decoration:none;white-space:nowrap}
 .links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
@@ -405,7 +405,10 @@ a{color:inherit}
 </div></section>
 
 <style>
-.skills{background:var(--deep);color:#fff}
+.skills{background:var(--gradd);color:#fff;position:relative;overflow:hidden}
+.dots{position:absolute;right:max(5vw,16px);top:28px;width:120px;opacity:.55}
+.skills::after{content:"";position:absolute;right:-160px;bottom:-200px;width:520px;height:360px;border-radius:50%;background:#5ed3ee;opacity:.25}
+.skills .wrap{position:relative;z-index:1}
 .skills .lead{color:#c9d4ff}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:40px}
 .cols h3{font-size:16px;font-weight:500;margin-bottom:14px;color:#c9d4ff}
@@ -416,7 +419,7 @@ a{color:inherit}
 .plain small{display:block;color:#c9d4ff;font-size:13.5px}
 @media(max-width:860px){.cols{grid-template-columns:1fr}}
 </style>
-<section class="band skills" id="skills"><div class="wrap">
+<section class="band skills" id="skills"><svg class="dots" viewBox="0 0 120 36" aria-hidden="true"><g fill="#fff"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="6" cy="30" r="2.4"/><circle cx="30" cy="6" r="2.4"/><circle cx="30" cy="18" r="2.4"/><circle cx="30" cy="30" r="2.4"/><circle cx="54" cy="6" r="2.4"/><circle cx="54" cy="18" r="2.4"/><circle cx="54" cy="30" r="2.4"/><circle cx="78" cy="6" r="2.4"/><circle cx="78" cy="18" r="2.4"/><circle cx="78" cy="30" r="2.4"/><circle cx="102" cy="6" r="2.4"/><circle cx="102" cy="18" r="2.4"/><circle cx="102" cy="30" r="2.4"/></g></svg><div class="wrap">
   <h2>Навыки и инструменты</h2>
   <p class="lead">Честно: что умею уверенно, а что сейчас осваиваю.</p>
   <div class="cols">
@@ -441,24 +444,28 @@ a{color:inherit}
 </div></section>
 
 <style>
-.contact{background:#0b1a4a;color:#fff}
-.contact h2{color:#fff}.contact .lead{color:#b9c6ef}
+.contact{background:var(--soft);color:var(--ink);position:relative;overflow:hidden}
+.contact .wrap{position:relative;z-index:1}
+.contact::before{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:300px;border-radius:50%;background:var(--grad);opacity:.9;transform:rotate(-12deg)}
+.contact::after{content:"";position:absolute;left:-10%;bottom:-180px;width:120%;height:300px;border-radius:50% 50% 0 0;background:var(--grad);opacity:.22}
+.contact h2{color:var(--ink)}
 .cgrid{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:700px){.cgrid{grid-template-columns:1fr}}
-.cc{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;row-gap:4px;align-content:start;padding:18px 20px;border:1px solid #ffffff26;border-radius:18px;background:#ffffff0d;min-width:0}
-.cico{grid-row:span 3;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff}
-.cico .ico{width:24px;height:24px;color:#0b1a4a}.cico .ico.ig{color:#d62976}.cico .ico.li{color:#0a66c2}
-.cl{font-size:13.5px;color:#b9c6ef;grid-column:2}.cv{grid-column:2}
-.cv{font:400 clamp(17px,1.7vw,20px)/1.3 Inter,sans-serif;color:#fff;text-decoration:none;overflow-wrap:break-word}
+.cc{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;row-gap:4px;align-content:start;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 6px 20px #2457e612;min-width:0;transition:border-color .2s,box-shadow .2s}
+.cico{grid-row:span 3;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--grad)}
+.cico .ico,.cico .ico.ig,.cico .ico.li{width:24px;height:24px;color:#fff}
+.cico .ico.li path{stroke:#2b5ee6}
+.cl{font-size:13.5px;color:var(--mute);grid-column:2}.cv{grid-column:2}
+.cv{font:400 clamp(17px,1.7vw,20px)/1.3 Inter,sans-serif;color:var(--ink);text-decoration:none;overflow-wrap:break-word}
 a.cv::after{content:"";position:absolute;inset:0;border-radius:18px}
-.cc:has(a.cv:hover){border-color:#fff;background:#ffffff1a}
-a.cv:focus-visible{outline:none}.cc:has(a.cv:focus-visible){outline:3px solid #fff;outline-offset:2px}
-.copy{grid-column:2;justify-self:start;position:relative;z-index:1;margin-top:8px;font:600 13px Inter,sans-serif;border:1px solid #ffffff59;background:none;color:#fff;border-radius:99px;padding:6px 12px;min-height:34px;cursor:pointer}
-.copy:focus-visible{outline:3px solid #fff}
-.cvbox{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#fff;color:#0b1a4a;border-radius:18px;padding:20px 24px}
+.cc:has(a.cv:hover){border-color:var(--blue);box-shadow:0 10px 28px #2457e626}
+a.cv:focus-visible{outline:none}.cc:has(a.cv:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.copy{grid-column:2;justify-self:start;position:relative;z-index:1;margin-top:8px;font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:34px;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--blue)}
+.cvbox{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--grad);color:#fff;border-radius:18px;padding:22px 26px}
 .cvbox p{margin:0;font:400 20px Inter,sans-serif}.cvbox div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.cvbox .btn{background:var(--blue);color:#fff}
-.cvalt{font-weight:700;color:var(--blue);text-decoration:none;padding:10px 12px;border:1.5px solid #d9def0;border-radius:99px;min-width:44px;text-align:center}
+.cvbox .btn{background:#fff;color:var(--deep)}
+.cvalt{font-weight:700;color:#fff;text-decoration:none;padding:10px 12px;border:1.5px solid #ffffffa0;border-radius:99px;min-width:44px;text-align:center}
 </style>
 <section class="band contact" id="contacts"><div class="wrap">
   <h2>Контакты</h2>
@@ -476,7 +483,7 @@ a.cv:focus-visible{outline:none}.cc:has(a.cv:focus-visible){outline:3px solid #f
 </div></section>
 
 <style>
-footer{background:var(--blue);color:#fff;padding:26px max(5vw,16px);font-size:14px}
+footer{background:var(--gradd);color:#fff;padding:26px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .zoom{position:fixed;inset:0;z-index:20;background:#05091dee;display:none;align-items:center;justify-content:center;padding:56px 12px 12px}
 .zoom.open{display:flex}
