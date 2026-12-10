@@ -561,9 +561,17 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:18px}
 a.cv:focus-visible{outline:none}.cc:has(a.cv:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
 .copy{grid-column:2;justify-self:start;position:relative;z-index:1;margin-top:8px;font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:34px;cursor:pointer}
 .copy:focus-visible{outline:3px solid var(--blue)}
-.nitik{position:fixed;right:22px;bottom:18px;z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.nitik{--w:86px;--h:110px;position:fixed;left:0;top:0;width:var(--w);height:var(--h);z-index:15;transform:translate(var(--x,calc(100vw - 110px)),var(--y,calc(100vh - 130px)));transition:transform 1s cubic-bezier(.45,0,.2,1);pointer-events:none}
+.nitik.drag{transition:none}.nitik.drag .n-me{cursor:grabbing}
+.nitik .n-bub{position:absolute;right:0;bottom:calc(100% + 8px);width:max-content}
+.nitik.left .n-bub{right:auto;left:0;border-radius:16px 16px 16px 4px;transform-origin:0 100%}
+.nitik.below .n-bub{bottom:auto;top:calc(100% + 8px);border-radius:4px 16px 16px 16px;transform-origin:100% 0}.nitik.below.left .n-bub{border-radius:16px 4px 16px 16px}
+.n-flip{transition:transform .3s}.nitik.face-l .n-flip{transform:scaleX(-1)}
+.nitik.walk .n-body{animation:nwalk .32s ease-in-out infinite}.nitik.walk .n-feet ellipse:first-child{animation:nstep .32s infinite}.nitik.walk .n-feet ellipse:last-child{animation:nstep .32s .16s infinite}
+@keyframes nwalk{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-4px)}}
+@keyframes nstep{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .nitik[hidden]{display:none}
-.n-me{all:unset;cursor:pointer;width:86px;height:110px;pointer-events:auto;filter:drop-shadow(0 8px 14px #0a1f6b33)}
+.n-me{all:unset;cursor:grab;width:100%;height:100%;display:block;pointer-events:auto;touch-action:none;filter:drop-shadow(0 8px 14px #0a1f6b33)}
 .n-me:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:12px}
 .n-me svg{width:100%;height:100%;overflow:visible}
 .n-body{animation:nbob 2.8s ease-in-out infinite;transform-origin:50% 100%}
@@ -577,7 +585,7 @@ a.cv:focus-visible{outline:none}.cc:has(a.cv:focus-visible){outline:3px solid va
 @keyframes nblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes nwave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
 @keyframes nhop{0%{transform:translateY(0)}35%{transform:translateY(-16px) rotate(-4deg)}70%{transform:translateY(0) scaleY(.94)}100%{transform:translateY(0)}}
-.n-bub{pointer-events:auto;position:relative;max-width:min(270px,calc(100vw - 40px));background:#fff;color:#16204a;border-radius:16px 16px 4px 16px;padding:12px 14px 12px;box-shadow:0 12px 30px #0a1f6b30;font-size:14px;line-height:1.45;opacity:0;transform:translateY(8px) scale(.96);transform-origin:100% 100%;transition:opacity .25s,transform .25s;visibility:hidden}
+.n-bub{pointer-events:auto;max-width:min(270px,calc(100vw - 24px));background:#fff;color:#16204a;border-radius:16px 16px 4px 16px;padding:12px 14px 12px;box-shadow:0 12px 30px #0a1f6b30;font-size:14px;line-height:1.45;opacity:0;transform:translateY(8px) scale(.96);transform-origin:100% 100%;transition:opacity .25s,transform .25s;visibility:hidden}
 .nitik.open .n-bub{opacity:1;transform:none;visibility:visible}
 .n-name{display:block;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:3px}
 .n-bub p{margin:0 18px 10px 0}
@@ -587,8 +595,8 @@ a.cv:focus-visible{outline:none}.cc:has(a.cv:focus-visible){outline:3px solid va
 .n-hide{all:unset;cursor:pointer;font-size:12.5px;color:#7a84a6;text-decoration:underline;text-underline-offset:2px}
 .n-x:focus-visible,.n-next:focus-visible,.n-hide:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .n-back{all:unset;cursor:pointer;color:#fff;opacity:.85;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:600px){.nitik{right:10px;bottom:10px}.n-me{width:60px;height:78px}.n-bub{font-size:13.5px}}
-@media (prefers-reduced-motion:reduce){.n-body,.n-sh,.n-eyes,.nitik.talk .n-arm-r,.nitik.hop .n-body{animation:none}.n-bub{transition:none}}
+@media(max-width:600px){.nitik{--w:60px;--h:78px}.n-bub{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){.nitik{transition:none}.nitik.walk .n-body,.nitik.walk .n-feet ellipse,.n-body,.n-sh,.n-eyes,.nitik.talk .n-arm-r,.nitik.hop .n-body{animation:none}.n-bub{transition:none}}
 .cvcard{margin-top:22px;display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;background:var(--grad);color:#fff;border-radius:20px;padding:26px 30px}
 @media(max-width:620px){.cvcard{grid-template-columns:1fr;padding:22px;gap:20px;justify-items:start}.cvthumb{width:170px}}
 .cvthumb{position:relative;display:block;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 14px 30px #0a1f6b55;transform:rotate(-3deg);transition:transform .2s}
@@ -662,7 +670,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <linearGradient id="nn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e99b8"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa6c6"/></linearGradient>
  </defs>
  <ellipse class="n-sh" cx="50" cy="122" rx="26" ry="4" fill="#0a1f6b" opacity=".18"/>
- <g class="n-body">
+ <g class="n-flip" style="transform-origin:50px 64px"><g class="n-body">
   <g class="n-needle"><rect x="60" y="2" width="4" height="34" rx="2" fill="url(#nn)" transform="rotate(18 62 20)"/><ellipse cx="57.5" cy="7" rx="1.2" ry="3" fill="#fff" transform="rotate(18 62 20)"/></g>
   <path class="n-thread" d="M58 9 C 30 0, 18 22, 28 34" fill="none" stroke="#5ed3ee" stroke-width="2.2" stroke-linecap="round"/>
   <rect x="14" y="30" width="72" height="12" rx="6" fill="url(#nf)"/>
@@ -675,7 +683,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <path d="M44 79 q6 6 12 0" fill="none" stroke="#0b1640" stroke-width="2.4" stroke-linecap="round"/>
   <rect x="14" y="96" width="72" height="12" rx="6" fill="url(#nf)"/>
   <g class="n-feet" fill="#1a3fb8"><ellipse cx="38" cy="113" rx="7" ry="4"/><ellipse cx="62" cy="113" rx="7" ry="4"/></g>
- </g>
+ </g></g>
 </svg></button>
 </div>
 <div class="cvd" id="cvd" role="dialog" aria-modal="true" aria-label="Резюме" hidden>
@@ -808,39 +816,111 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   };
   const ids = ['top','path','awards','learn','works','instagram','skills','contacts'];
   const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
-  const box = document.getElementById('nitik'), me = document.getElementById('nme'), txt = document.getElementById('ntxt');
+  const box = document.getElementById('nitik'), me = document.getElementById('nme'), txt = document.getElementById('ntxt'), bub = document.getElementById('nbub');
   const nx = document.getElementById('nx'), nn = document.getElementById('nnext'), nh = document.getElementById('nhide'), back = document.getElementById('nback');
   const L = () => M[document.documentElement.lang === 'en' ? 'en' : 'ru'];
-  let cur = 'top', timer = 0, seen = new Set(), off = false;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 'top', timer = 0, wt = 0, seen = new Set(), off = false, x = 0, y = 0, held = 0;
   try { off = localStorage.getItem('nitik') === 'off'; } catch (e) {}
+  const W = () => box.offsetWidth, H = () => box.offsetHeight;
+  const navH = () => (document.querySelector('.nav') || {offsetHeight: 60}).offsetHeight;
+  const layout = () => {
+    const vw = innerWidth;
+    box.classList.toggle('left', x + W() / 2 < vw / 2);
+    const bh = bub.offsetHeight || 140;
+    box.classList.toggle('below', y - bh - 12 < navH());
+  };
+  const moveTo = (nx2, ny2, instant) => {
+    const vw = document.documentElement.clientWidth, vh = innerHeight, m = 8;
+    nx2 = Math.max(m, Math.min(vw - W() - m, nx2)); ny2 = Math.max(navH() + m, Math.min(vh - H() - m, ny2));
+    if (Math.abs(nx2 - x) > 4 && !instant) box.classList.toggle('face-l', nx2 < x);
+    const dist = Math.hypot(nx2 - x, ny2 - y);
+    x = nx2; y = ny2; box.style.setProperty('--x', x + 'px'); box.style.setProperty('--y', y + 'px');
+    if (dist > 20 && !instant && !RM) { box.classList.add('walk'); clearTimeout(wt); wt = setTimeout(() => box.classList.remove('walk'), 1000); }
+    layout();
+  };
+  const corner = side => { const vw = document.documentElement.clientWidth; moveTo(side === 'l' ? 14 : vw - W() - 14, innerHeight - H() - 14); };
   const say = (key, auto) => {
     const l = L(); txt.textContent = l[key] || l.top;
     const i = ids.indexOf(cur); nn.textContent = i >= ids.length - 1 ? l.up : l.next; nh.textContent = l.hide; back.textContent = l.back;
-    box.classList.add('open', 'talk', 'hop'); setTimeout(() => box.classList.remove('talk', 'hop'), 1600);
+    box.classList.add('open', 'talk', 'hop'); setTimeout(() => box.classList.remove('talk', 'hop'), 1600); layout();
     clearTimeout(timer); if (auto) timer = setTimeout(() => box.classList.remove('open'), 7000);
   };
-  const show = () => { box.hidden = false; back.hidden = true; };
+  const show = () => { box.hidden = false; back.hidden = true; corner('r'); };
   const hide = () => { box.hidden = true; back.hidden = false; box.classList.remove('open'); try { localStorage.setItem('nitik', 'off'); } catch (e) {} };
-  me.addEventListener('click', () => { if (box.classList.contains('open')) box.classList.remove('open'); else say(location.hash.startsWith('#f-') ? 'folder' : cur, false); });
+  /* drag */
+  let drag = null, moved = false;
+  me.addEventListener('pointerdown', e => { drag = {dx: e.clientX - x, dy: e.clientY - y, sx: e.clientX, sy: e.clientY}; moved = false; me.setPointerCapture(e.pointerId); });
+  me.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return;
+    if (!moved) { moved = true; perch = null; box.classList.add('drag'); box.classList.remove('open'); }
+    moveTo(e.clientX - drag.dx, e.clientY - drag.dy, true);
+  });
+  const end = () => { if (!drag) return; drag = null; box.classList.remove('drag'); if (moved) { held = Date.now() + 15000; box.classList.add('hop'); setTimeout(() => box.classList.remove('hop'), 700); } };
+  me.addEventListener('pointerup', end); me.addEventListener('pointercancel', end);
+  me.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; return; } if (box.classList.contains('open')) box.classList.remove('open'); else say(location.hash.startsWith('#f-') ? 'folder' : cur, false); });
   nx.addEventListener('click', () => box.classList.remove('open'));
   nh.addEventListener('click', hide);
   back.addEventListener('click', () => { try { localStorage.removeItem('nitik'); } catch (e) {} show(); say(cur, true); });
   nn.addEventListener('click', () => {
     const i = ids.indexOf(cur), t = i >= ids.length - 1 ? secs[0] : document.getElementById(ids[i + 1]);
-    if (t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    if (t) t.scrollIntoView({behavior: RM ? 'auto' : 'smooth'});
   });
+  /* walk to card under the cursor */
+  const CARDS = '.aw,.gc,.tile,.it,.bg,.rv,ol.path>li,li.ig,.fact,.cols>div,.pl li,li.cc,.cvcard';
+  let ht = 0, perch = null, sr = 0;
+  const perchTo = instant => {
+    const r = perch.getBoundingClientRect();
+    if (r.bottom < navH() + 20 || r.top > innerHeight - 20) { perch = null; corner(ids.indexOf(cur) % 2 ? 'l' : 'r'); return; }
+    let ty = r.top - H() * 0.78;
+    if (ty < navH() + 8) ty = r.bottom - H() * 0.25;
+    moveTo(r.right - W() * 0.9, ty, instant);
+  };
+  addEventListener('scroll', () => {
+    if (!perch || box.hidden || drag) return;
+    cancelAnimationFrame(sr);
+    sr = requestAnimationFrame(() => { box.classList.add('drag'); perchTo(true); requestAnimationFrame(() => box.classList.remove('drag')); });
+  }, {passive: true});
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('pointerover', e => {
+      const c = e.target.closest && e.target.closest(CARDS);
+      if (!c || box.hidden || drag || Date.now() < held || c.closest('.nitik')) return;
+      clearTimeout(ht);
+      ht = setTimeout(() => {
+        box.classList.remove('open'); perch = c; perchTo(false);
+      }, 220);
+    });
+  }
+  /* touch screens: after scrolling stops, hop onto the card in the middle of the screen */
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let st = 0;
+    addEventListener('scroll', () => {
+      clearTimeout(st);
+      st = setTimeout(() => {
+        if (box.hidden || drag || Date.now() < held) return;
+        const el = document.elementFromPoint(innerWidth / 2, innerHeight * 0.55);
+        const c = el && el.closest && el.closest(CARDS);
+        if (c && c !== perch && !c.closest('.nitik')) { perch = c; perchTo(false); }
+      }, 450);
+    }, {passive: true});
+  }
+  /* sections */
   const io = new IntersectionObserver(es => {
     for (const e of es) if (e.isIntersecting) {
       cur = e.target.id;
-      if (!box.hidden && !seen.has(cur)) { seen.add(cur); say(cur, true); }
+      if (box.hidden) continue;
+      if (Date.now() > held && !perch) corner(ids.indexOf(cur) % 2 ? 'l' : 'r');
+      if (!seen.has(cur)) { seen.add(cur); setTimeout(() => say(cur, true), RM ? 0 : 900); }
       else if (box.classList.contains('open')) { const i = ids.indexOf(cur), l = L(); nn.textContent = i >= ids.length - 1 ? l.up : l.next; }
     }
   }, {rootMargin: '-45% 0px -45% 0px'});
   secs.forEach(s => io.observe(s));
-  window.addEventListener('hashchange', () => { if (!box.hidden && location.hash.startsWith('#f-')) say('folder', true); });
+  addEventListener('resize', () => { if (!box.hidden) moveTo(x, y, true); });
+  addEventListener('hashchange', () => { if (!box.hidden && location.hash.startsWith('#f-')) say('folder', true); });
   new MutationObserver(() => { if (box.classList.contains('open')) say(location.hash.startsWith('#f-') ? 'folder' : cur, true); else back.textContent = L().back; }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
   if (off) { back.hidden = false; back.textContent = L().back; }
-  else { show(); seen.add('top'); setTimeout(() => say('top', true), 1200); }
+  else { box.hidden = false; back.hidden = true; moveTo(document.documentElement.clientWidth - W() - 14, innerHeight - H() - 14, true); seen.add('top'); setTimeout(() => say('top', true), 1200); }
 }
 </script>
 </body>
