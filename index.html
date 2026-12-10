@@ -24,20 +24,20 @@
 <meta name="claude:search" content="Сайт-портфолио на русском и английском с переключателем языка. Сайт-портфолио мультидисциплинарного дизайнера из Бишкека: broadcast-дизайн, графика и инфографика, 3D и SketchUp, дизайн одежды. Синий первый экран с фото, идея обучения длиною в жизнь, галереи работ по направлениям с видео и увеличением фото, путь в профессии строчкой шва, навыки и контакты. Похоже на персональный лендинг или онлайн-резюме.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: личный, живой «дневник пути», без экспертного тона
    IDEA: путь как строчка шва — она проходит через все направления и не заканчивается
    PICTURE: портрет в движении на синем фоне на весь первый экран; работы разложены по папкам-направлениям
-   COLOUR+TYPE: кобальт, белый, красный акцент УТРК; Unbounded + Manrope
+   COLOUR+TYPE: кобальт, белый, красный акцент УТРК; Bodoni Moda (как в fashion-журналах) + Inter
    LAYOUT: синий экран → обучение длиною в жизнь → направления → работы по разделам → путь → навыки → контакты */
 :root{color-scheme:light dark;--blue:#2350d6;--deep:#142f86;--red:#d4203a;--bg:light-dark(#ffffff,#0d1226);--soft:light-dark(#f1f4fd,#151c38);--ink:light-dark(#111628,#eef1fb);--mute:light-dark(#545b73,#a8b0cc);--line:light-dark(#d9def0,#283158);--link:light-dark(#2350d6,#8fa9ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(28px,4.2vw,44px);font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{letter-spacing:-.01em;font-family:"Bodoni Moda",Didot,"Times New Roman",serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,56px);font-weight:500}
 .band{padding:clamp(48px,7vw,104px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
 .lead{color:var(--mute);max-width:62ch;margin:14px 0 0}
 a{color:inherit}
@@ -49,12 +49,12 @@ a{color:inherit}
 <style>
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(10px);color:#fff}
 .nav .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
-.logo{font:700 15px Unbounded,sans-serif;text-decoration:none;white-space:nowrap}
+.logo{font:700 15px Inter,sans-serif;text-decoration:none;white-space:nowrap}
 .links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
 .links a{flex:none;text-decoration:none;font-size:14px;padding:10px 12px;border-radius:99px;opacity:.85}
 .links a:hover,.links a:focus-visible{opacity:1;background:#ffffff1f;outline:none}
 .lang{display:flex;flex:none;gap:2px;background:#ffffff1f;border-radius:99px;padding:3px}
-.lang button{border:0;background:none;color:#fff;font:700 13px Manrope,sans-serif;min-width:40px;min-height:36px;border-radius:99px;cursor:pointer;opacity:.8}
+.lang button{border:0;background:none;color:#fff;font:700 13px Inter,sans-serif;min-width:40px;min-height:36px;border-radius:99px;cursor:pointer;opacity:.8}
 .lang button[aria-pressed=true]{background:#fff;color:var(--deep);opacity:1}
 .lang button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:600px){.logo{display:none}.links{margin-left:0}}
@@ -72,8 +72,8 @@ a{color:inherit}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 40%}
 .hero .wrap{position:relative;width:100%}
 .hero .txt{max-width:min(560px,48%)}
-.hero h1{font-size:clamp(40px,6vw,76px);font-weight:700}
-.role{font:500 clamp(15px,1.6vw,18px) Unbounded,sans-serif;margin:18px 0 0}
+.hero h1{font-size:clamp(46px,7vw,92px);font-weight:500;line-height:.98}
+.role{font:500 clamp(15px,1.6vw,18px) "Bodoni Moda",Didot,serif;margin:18px 0 0}
 .intro{font-size:18px;max-width:46ch;margin:22px 0 0;color:#e3e9ff}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
 .tags li{border:1.5px solid #ffffff66;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
@@ -101,8 +101,8 @@ a{color:inherit}
 .path li::before{content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
 .path li.on::before{background:var(--red);border-color:var(--red)}
 .path li:last-child{padding-bottom:0}
-.yr{font:700 14px Unbounded,sans-serif;color:var(--link);white-space:nowrap}
-.path h3{font-family:Manrope,sans-serif;font-size:18px;font-weight:700;margin:4px 0 2px}
+.yr{font:700 14px Inter,sans-serif;color:var(--link);white-space:nowrap}
+.path h3{font-family:Inter,sans-serif;font-size:18px;font-weight:700;margin:4px 0 2px}
 .path p{margin:0;color:var(--mute);font-size:15.5px;max-width:64ch}
 @media(min-width:760px){.path li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px}}
 </style>
@@ -133,7 +133,7 @@ a{color:inherit}
 .aw button:focus-visible{outline:3px solid var(--link);outline-offset:-3px}
 .aw img{width:100%;height:100%;object-fit:contain;display:block}
 .aw div{padding:14px 16px 16px}
-.aw h3{font:700 16px Manrope,sans-serif;margin:4px 0 4px}
+.aw h3{font:700 16px Inter,sans-serif;margin:4px 0 4px}
 .aw p{margin:0;font-size:14.5px;color:var(--mute)}
 .aw.w{box-shadow:inset 0 0 0 2px var(--red)}.aw.w .yr{color:var(--red)}
 </style>
@@ -162,11 +162,11 @@ a{color:inherit}
 
 <style>
 .learn .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
-.learn blockquote{margin:0;font:700 clamp(26px,3.4vw,38px)/1.15 Unbounded,sans-serif;text-wrap:balance}
+.learn blockquote{margin:0;font:700 clamp(26px,3.4vw,38px)/1.15 "Bodoni Moda",Didot,serif;text-wrap:balance}
 .learn blockquote span{color:var(--red)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
 .fact{border-top:3px dashed var(--blue);padding-top:12px}
-.fact b{display:block;font:700 clamp(28px,3.4vw,40px) Unbounded,sans-serif;color:var(--link);line-height:1.1}
+.fact b{display:block;font:700 clamp(28px,3.4vw,40px) "Bodoni Moda",Didot,serif;color:var(--link);line-height:1.1}
 .fact span{font-size:14.5px;color:var(--mute)}
 .now{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
 .now li{border:1.5px dashed var(--link);color:var(--link);border-radius:10px;padding:6px 12px;font-weight:700;font-size:14.5px}
@@ -196,7 +196,7 @@ a{color:inherit}
 .tile[aria-current=true]{border-color:var(--blue)}
 .tile img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .tile span{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px}
-.tile b{font:700 17px Unbounded,sans-serif}.tile small{font-size:14px;color:var(--mute)}.tile em{font-style:normal;font-weight:700;font-size:14px;color:var(--link);margin-top:4px}
+.tile b{font:700 17px Inter,sans-serif}.tile small{font-size:14px;color:var(--mute)}.tile em{font-style:normal;font-weight:700;font-size:14px;color:var(--link);margin-top:4px}
 .folder{margin-top:28px;padding-top:4px;scroll-margin-top:72px}.folder .sec:first-of-type{margin-top:18px}
 .igline{color:var(--link);text-decoration:none}.igline b{color:var(--ink)}
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--link);text-decoration:none}
@@ -219,9 +219,9 @@ a{color:inherit}
 .h1{height:340px}.h2{height:460px}.h3{height:560px}
 .h1 img,.h2 img,.h3 img{height:100%}
 .top img{object-position:top}
-.bblink{font:700 15px Manrope,sans-serif;color:var(--link);text-decoration:none;padding:10px 16px;border:1.5px solid var(--link);border-radius:99px;white-space:nowrap}
+.bblink{font:700 15px Inter,sans-serif;color:var(--link);text-decoration:none;padding:10px 16px;border:1.5px solid var(--link);border-radius:99px;white-space:nowrap}
 .bblink:hover{background:var(--link);color:var(--bg)}
-.sub{font:600 17px Manrope,sans-serif;margin:26px 0 -6px}
+.sub{font:600 17px Inter,sans-serif;margin:26px 0 -6px}
 .fashion{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--bg);border-radius:16px;padding:24px;margin-top:22px}
 .fashion a{color:var(--link);font-weight:700;text-decoration:none}
 @media(max-width:860px){.grid>*{grid-column:span 12!important}.h2,.h3{height:auto}.h2 img,.h3 img{height:auto;max-height:600px}.h1{height:260px}}
@@ -361,12 +361,12 @@ a{color:inherit}
 <style>
 .igs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px;align-items:stretch}
 .ig{min-width:0;display:flex;flex-direction:column}.igmeta{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.igdate{font:700 14px Unbounded,sans-serif;color:var(--link);white-space:nowrap}.igtag{font-size:12.5px;font-weight:700;background:var(--soft);border-radius:99px;padding:3px 10px}
+.igdate{font:700 14px Inter,sans-serif;color:var(--link);white-space:nowrap}.igtag{font-size:12.5px;font-weight:700;background:var(--soft);border-radius:99px;padding:3px 10px}
 .igcard{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--soft);color:var(--ink);text-decoration:none;height:100%}
 .igpic{display:block;aspect-ratio:4/5;background:linear-gradient(135deg,#2350d6,#142f86);position:relative}
 .igmore{background:var(--deep);color:#fff}.igmore .igtxt span{color:#c9d4ff}
 .igpic img{width:100%;height:100%;object-fit:cover;display:block}
-.igpic i{position:absolute;inset:0;display:grid;place-items:center;font:700 34px Unbounded,sans-serif;font-style:normal;color:#ffffff55}
+.igpic i{position:absolute;inset:0;display:grid;place-items:center;font:700 34px "Bodoni Moda",Didot,serif;font-style:normal;color:#ffffff55}
 .igtxt{display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px}.igtxt b{font-size:15.5px;line-height:1.35}.igtxt span{font-weight:700;font-size:14px;color:var(--link)}
 .igtxt .igsub{font-style:normal;font-size:14px;line-height:1.4;opacity:.75}
 .igcard:hover .igtxt span{text-decoration:underline}.igcard:focus-visible{outline:3px solid var(--link);outline-offset:3px}
@@ -441,33 +441,36 @@ a{color:inherit}
 </div></section>
 
 <style>
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;align-items:start}
-.clist{list-style:none;margin:0;padding:0}
-.clist li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.clist span{color:var(--mute);font-size:14.5px;display:inline-flex;align-items:center;gap:9px}
-.clist li>a,.clist li>b,.clist li>div{margin-left:auto;text-align:right}
-.ico{width:22px;height:22px;flex:none;color:var(--ink)}.ico.ig{color:#d62976}.ico.li{color:#0a66c2}
-.clist a{font-weight:700;text-decoration:none}
-.clist a:hover{color:var(--link)}
-.copy{margin-left:8px;font:600 13px Manrope,sans-serif;border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:4px 10px;min-height:32px;cursor:pointer}
-.copy:focus-visible{outline:3px solid var(--link)}
-.cvbox{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--soft);border-radius:16px;padding:20px 24px}
-.cvbox p{margin:0;font-weight:700}.cvbox div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.contact{background:#0b1a4a;color:#fff}
+.contact h2{color:#fff}.contact .lead{color:#b9c6ef}
+.cgrid{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.cgrid{grid-template-columns:1fr}}
+.cc{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;row-gap:4px;align-content:start;padding:18px 20px;border:1px solid #ffffff26;border-radius:18px;background:#ffffff0d;min-width:0}
+.cico{grid-row:span 3;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff}
+.cico .ico{width:24px;height:24px;color:#0b1a4a}.cico .ico.ig{color:#d62976}.cico .ico.li{color:#0a66c2}
+.cl{font-size:13.5px;color:#b9c6ef;grid-column:2}.cv{grid-column:2}
+.cv{font:500 clamp(18px,1.9vw,22px)/1.2 "Bodoni Moda",Didot,serif;color:#fff;text-decoration:none;overflow-wrap:break-word}
+a.cv::after{content:"";position:absolute;inset:0;border-radius:18px}
+.cc:has(a.cv:hover){border-color:#fff;background:#ffffff1a}
+a.cv:focus-visible{outline:none}.cc:has(a.cv:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.copy{grid-column:2;justify-self:start;position:relative;z-index:1;margin-top:8px;font:600 13px Inter,sans-serif;border:1px solid #ffffff59;background:none;color:#fff;border-radius:99px;padding:6px 12px;min-height:34px;cursor:pointer}
+.copy:focus-visible{outline:3px solid #fff}
+.cvbox{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#fff;color:#0b1a4a;border-radius:18px;padding:20px 24px}
+.cvbox p{margin:0;font:500 22px "Bodoni Moda",Didot,serif}.cvbox div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .cvbox .btn{background:var(--blue);color:#fff}
-.cvalt{font-weight:700;color:var(--link);text-decoration:none;padding:10px 12px;border:1.5px solid var(--line);border-radius:99px;min-width:44px;text-align:center}
-@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+.cvalt{font-weight:700;color:var(--blue);text-decoration:none;padding:10px 12px;border:1.5px solid #d9def0;border-radius:99px;min-width:44px;text-align:center}
 </style>
 <section class="band contact" id="contacts"><div class="wrap">
   <h2>Контакты</h2>
-  <ul class="clist">
-    <li><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Телефон</span><div><a href="tel:+996702169947">+996 (702) 169 947</a><button class="copy" data-c="+996702169947">Копировать</button></div></li>
-    <li><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6.5 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Почта</span><div><a href="mailto:maratadylbekov624@gmail.com">maratadylbekov624@gmail.com</a><button class="copy" data-c="maratadylbekov624@gmail.com">Копировать</button></div></li>
-    <li><span><svg class="ico ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram · Основной · путь дизайнера</span><a href="https://www.instagram.com/marat___adylbekov" target="_blank" rel="noopener">@marat___adylbekov</a></li>
-    <li><span><svg class="ico ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram · Графика, 3D, broadcast</span><a href="https://www.instagram.com/maratadylbekov_3d_graphic" target="_blank" rel="noopener">@maratadylbekov_3d_graphic</a></li>
-    <li><span><svg class="ico ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram · Fashion, портной-лаборант</span><a href="https://www.instagram.com/maratadylbekov_fashion" target="_blank" rel="noopener">@maratadylbekov_fashion</a></li>
-    <li><span><svg class="ico ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram · Детская одежда Baby Bee</span><a href="https://www.instagram.com/aliviy_cloth" target="_blank" rel="noopener">@aliviy_cloth</a></li>
-    <li><span><svg class="ico li" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13c0-2 1.3-3 2.8-3S17 11 17 13v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>LinkedIn</span><a href="https://www.linkedin.com/in/marat-adylbekov-960288250/" target="_blank" rel="noopener">Marat Adylbekov</a></li>
-    <li><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Город</span><b>Бишкек, Кыргызстан</b></li>
+  <ul class="cgrid">
+    <li class="cc"><span class="cico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="cl">Телефон</span><a class="cv" href="tel:+996702169947">+996 (702) 169 947</a><button class="copy" data-c="+996702169947">Копировать</button></li>
+    <li class="cc"><span class="cico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6.5 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="cl">Почта</span><a class="cv" href="mailto:maratadylbekov624@gmail.com">maratadylbekov624<wbr>@gmail.com</a><button class="copy" data-c="maratadylbekov624@gmail.com">Копировать</button></li>
+    <li class="cc"><span class="cico"><svg class="ico ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></span><span class="cl">Instagram · Основной · путь дизайнера</span><a class="cv" href="https://www.instagram.com/marat___adylbekov" target="_blank" rel="noopener">@marat___adylbekov</a></li>
+    <li class="cc"><span class="cico"><svg class="ico ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></span><span class="cl">Instagram · Графика, 3D, broadcast</span><a class="cv" href="https://www.instagram.com/maratadylbekov_3d_graphic" target="_blank" rel="noopener">@maratadylbekov_3d_graphic</a></li>
+    <li class="cc"><span class="cico"><svg class="ico ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></span><span class="cl">Instagram · Fashion, портной-лаборант</span><a class="cv" href="https://www.instagram.com/maratadylbekov_fashion" target="_blank" rel="noopener">@maratadylbekov_fashion</a></li>
+    <li class="cc"><span class="cico"><svg class="ico ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></span><span class="cl">Instagram · Детская одежда Baby Bee</span><a class="cv" href="https://www.instagram.com/aliviy_cloth" target="_blank" rel="noopener">@aliviy_cloth</a></li>
+    <li class="cc"><span class="cico"><svg class="ico li" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13c0-2 1.3-3 2.8-3S17 11 17 13v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></span><span class="cl">LinkedIn</span><a class="cv" href="https://www.linkedin.com/in/marat-adylbekov-960288250/" target="_blank" rel="noopener">Marat Adylbekov</a></li>
+    <li class="cc"><span class="cico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="cl">Город</span><span class="cv">Бишкек, Кыргызстан</span></li>
   </ul>
   <div class="cvbox"><p>Резюме на одну страницу</p><div><a class="btn" data-cv href="files/Marat_Adylbekov_CV_RU.pdf" download target="_blank" rel="noopener">Скачать резюме (PDF)</a><a class="cvalt" href="files/Marat_Adylbekov_CV_RU.pdf" download target="_blank" rel="noopener">RU</a><a class="cvalt" href="files/Marat_Adylbekov_CV_EN.pdf" download target="_blank" rel="noopener">EN</a></div></div>
 </div></section>
@@ -478,7 +481,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .zoom{position:fixed;inset:0;z-index:20;background:#05091dee;display:none;align-items:center;justify-content:center;padding:56px 12px 12px}
 .zoom.open{display:flex}
 .zoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
-.zoom .x{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font:700 22px/1 Manrope,sans-serif;cursor:pointer}
+.zoom .x{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font:700 22px/1 Inter,sans-serif;cursor:pointer}
 .zoom.tall{overflow:auto;align-items:flex-start}.zoom.tall img{max-height:none;max-width:min(100%,900px)}
 </style>
 <footer><div class="wrap"><span>© Марат Адылбеков</span><span>Lifetime designer · учусь всю жизнь</span></div></footer>
