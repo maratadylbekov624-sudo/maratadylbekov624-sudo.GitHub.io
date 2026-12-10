@@ -341,39 +341,40 @@ a{color:inherit}
 </div></section>
 
 <style>
-.igs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
-.ig{min-width:0}.igmeta{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.igs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px;align-items:stretch}
+.ig{min-width:0;display:flex;flex-direction:column}.igmeta{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .igdate{font:700 14px Unbounded,sans-serif;color:var(--link);white-space:nowrap}.igtag{font-size:12.5px;font-weight:700;background:var(--soft);border-radius:99px;padding:3px 10px}
-.ig .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:100%!important;border-radius:14px!important}
-blockquote.instagram-media{border:0;padding:0;background:none}
-.igcard{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px;padding:20px;border-radius:14px;background:linear-gradient(135deg,#2350d6,#142f86);color:#fff;text-decoration:none}
-.igcard b{font-size:16.5px;line-height:1.35}.igcard span{font-weight:700;font-size:14px;opacity:.9}
-.igcard:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.igcard{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--soft);color:var(--ink);text-decoration:none;height:100%}
+.igpic{display:block;aspect-ratio:4/5;background:linear-gradient(135deg,#2350d6,#142f86);position:relative}
+.igpic img{width:100%;height:100%;object-fit:cover;display:block}
+.igpic i{position:absolute;inset:0;display:grid;place-items:center;font:700 34px Unbounded,sans-serif;font-style:normal;color:#ffffff55}
+.igtxt{display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px}.igtxt b{font-size:15.5px;line-height:1.35}.igtxt span{font-weight:700;font-size:14px;color:var(--link)}
+.igcard:hover .igtxt span{text-decoration:underline}.igcard:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 </style>
 <section class="band" id="instagram"><div class="wrap">
   <h2>Дневник дизайнера в Instagram</h2>
   <p class="lead">Посты и рилсы по порядку, от 2022 года до сегодня. Нажмите на пост, чтобы открыть его в Instagram.</p>
   <ol class="igs">
     <li class="ig"><div class="igmeta"><span class="igdate">30.04.2022</span><span class="igtag">Учёба</span></div>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Cc8-_r6orZj/?utm_source=ig_embed" data-instgrm-version="14"><a class="igcard" href="https://www.instagram.com/p/Cc8-_r6orZj/" target="_blank" rel="noopener"><b>Преддипломная практика у Т. М. Воротниковой</b><span>Открыть в Instagram →</span></a></blockquote></li>
+      <a class="igcard noimg" href="https://www.instagram.com/p/Cc8-_r6orZj/" target="_blank" rel="noopener"><span class="igpic"><i aria-hidden="true">IG</i></span><span class="igtxt"><b>Преддипломная практика у Т. М. Воротниковой</b><span>Открыть в Instagram →</span></span></a></li>
     <li class="ig"><div class="igmeta"><span class="igdate">11.06.2022</span><span class="igtag">Учёба</span></div>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CerF71Ro0uQ/?utm_source=ig_embed" data-instgrm-version="14"><a class="igcard" href="https://www.instagram.com/p/CerF71Ro0uQ/" target="_blank" rel="noopener"><b>Программа Curriculum Manager ALE, DVV International (пост центра «Билим»)</b><span>Открыть в Instagram →</span></a></blockquote></li>
+      <a class="igcard noimg" href="https://www.instagram.com/p/CerF71Ro0uQ/" target="_blank" rel="noopener"><span class="igpic"><i aria-hidden="true">IG</i></span><span class="igtxt"><b>Программа Curriculum Manager ALE, DVV International (пост центра «Билим»)</b><span>Открыть в Instagram →</span></span></a></li>
     <li class="ig"><div class="igmeta"><span class="igdate">15.08.2022</span><span class="igtag">Путь</span></div>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/ChSHmSUIsWb/?utm_source=ig_embed" data-instgrm-version="14"><a class="igcard" href="https://www.instagram.com/p/ChSHmSUIsWb/" target="_blank" rel="noopener"><b>Стажировка технологом на фабрике «Салкын»</b><span>Открыть в Instagram →</span></a></blockquote></li>
+      <a class="igcard noimg" href="https://www.instagram.com/p/ChSHmSUIsWb/" target="_blank" rel="noopener"><span class="igpic"><i aria-hidden="true">IG</i></span><span class="igtxt"><b>Стажировка технологом на фабрике «Салкын»</b><span>Открыть в Instagram →</span></span></a></li>
     <li class="ig"><div class="igmeta"><span class="igdate">29.10.2022</span><span class="igtag">Учёба</span></div>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CkTI-owolXi/?utm_source=ig_embed" data-instgrm-version="14"><a class="igcard" href="https://www.instagram.com/p/CkTI-owolXi/" target="_blank" rel="noopener"><b>«Технолог нового поколения»: итоги первого этапа</b><span>Открыть в Instagram →</span></a></blockquote></li>
+      <a class="igcard" href="https://www.instagram.com/p/CkTI-owolXi/" target="_blank" rel="noopener"><span class="igpic"><img src="img/aw/usaid.jpg" alt="" loading="lazy"></span><span class="igtxt"><b>«Технолог нового поколения»: итоги первого этапа</b><span>Открыть в Instagram →</span></span></a></li>
     <li class="ig"><div class="igmeta"><span class="igdate">28.04.2023</span><span class="igtag">Fashion</span></div>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Crlic6BoZTr/?utm_source=ig_embed" data-instgrm-version="14"><a class="igcard" href="https://www.instagram.com/p/Crlic6BoZTr/" target="_blank" rel="noopener"><b>Дебют на Young Designers Platform</b><span>Открыть в Instagram →</span></a></blockquote></li>
+      <a class="igcard" href="https://www.instagram.com/p/Crlic6BoZTr/" target="_blank" rel="noopener"><span class="igpic"><img src="img/aw/ydp.jpg" alt="" loading="lazy"></span><span class="igtxt"><b>Дебют на Young Designers Platform</b><span>Открыть в Instagram →</span></span></a></li>
     <li class="ig"><div class="igmeta"><span class="igdate">19.06.2023</span><span class="igtag">Fashion</span></div>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CtrhK5SIsFB/?utm_source=ig_embed" data-instgrm-version="14"><a class="igcard" href="https://www.instagram.com/p/CtrhK5SIsFB/" target="_blank" rel="noopener"><b>Финалист «Петербургских сезонов» (пост @spbseasons)</b><span>Открыть в Instagram →</span></a></blockquote></li>
+      <a class="igcard" href="https://www.instagram.com/p/CtrhK5SIsFB/" target="_blank" rel="noopener"><span class="igpic"><img src="img/aw/fest2023.jpg" alt="" loading="lazy"></span><span class="igtxt"><b>Финалист «Петербургских сезонов» (пост @spbseasons)</b><span>Открыть в Instagram →</span></span></a></li>
     <li class="ig"><div class="igmeta"><span class="igdate">19.03.2025</span><span class="igtag">Путь</span></div>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DHXx7_aIi-N/?utm_source=ig_embed" data-instgrm-version="14"><a class="igcard" href="https://www.instagram.com/reel/DHXx7_aIi-N/" target="_blank" rel="noopener"><b>Рилс «Тренеры КАОВ в действии»: тренер центра «Билим»</b><span>Открыть в Instagram →</span></a></blockquote></li>
+      <a class="igcard noimg" href="https://www.instagram.com/reel/DHXx7_aIi-N/" target="_blank" rel="noopener"><span class="igpic"><i aria-hidden="true">IG</i></span><span class="igtxt"><b>Рилс «Тренеры КАОВ в действии»: тренер центра «Билим»</b><span>Открыть в Instagram →</span></span></a></li>
     <li class="ig"><div class="igmeta"><span class="igdate">31.03.2026</span><span class="igtag">ИИ</span></div>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DWiEJseCEsx/?utm_source=ig_embed" data-instgrm-version="14"><a class="igcard" href="https://www.instagram.com/p/DWiEJseCEsx/" target="_blank" rel="noopener"><b>Тренинг КАОВ / DVV International: ИИ и Telegram-бот</b><span>Открыть в Instagram →</span></a></blockquote></li>
+      <a class="igcard noimg" href="https://www.instagram.com/p/DWiEJseCEsx/" target="_blank" rel="noopener"><span class="igpic"><i aria-hidden="true">IG</i></span><span class="igtxt"><b>Тренинг КАОВ / DVV International: ИИ и Telegram-бот</b><span>Открыть в Instagram →</span></span></a></li>
     <li class="ig"><div class="igmeta"><span class="igdate">22.06.2026</span><span class="igtag">ИИ</span></div>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DZ4b0J6DtHn/?utm_source=ig_embed" data-instgrm-version="14"><a class="igcard" href="https://www.instagram.com/p/DZ4b0J6DtHn/" target="_blank" rel="noopener"><b>ИИ в работе дизайнера: лендинги и видео из фото</b><span>Открыть в Instagram →</span></a></blockquote></li>
+      <a class="igcard noimg" href="https://www.instagram.com/p/DZ4b0J6DtHn/" target="_blank" rel="noopener"><span class="igpic"><i aria-hidden="true">IG</i></span><span class="igtxt"><b>ИИ в работе дизайнера: лендинги и видео из фото</b><span>Открыть в Instagram →</span></span></a></li>
     <li class="ig"><div class="igmeta"><span class="igdate">07.08.2026</span><span class="igtag">УТРК</span></div>
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DbueVD7iLM3/?utm_source=ig_embed" data-instgrm-version="14"><a class="igcard" href="https://www.instagram.com/p/DbueVD7iLM3/" target="_blank" rel="noopener"><b>Баннер УТРК для VIII Кыргызско-Российского экономического форума</b><span>Открыть в Instagram →</span></a></blockquote></li>
+      <a class="igcard noimg" href="https://www.instagram.com/p/DbueVD7iLM3/" target="_blank" rel="noopener"><span class="igpic"><i aria-hidden="true">IG</i></span><span class="igtxt"><b>Баннер УТРК для VIII Кыргызско-Российского экономического форума</b><span>Открыть в Instagram →</span></span></a></li>
   </ol>
 </div></section>
 
@@ -513,12 +514,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     if(f) (el===f?f:el).scrollIntoView({block:'start'});
   }
 
-  const igSec=document.getElementById('instagram');
-  if(igSec && 'IntersectionObserver' in window){
-    const igObs=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ igObs.disconnect();
-      const sc=document.createElement('script'); sc.async=true; sc.src='https://www.instagram.com/embed.js'; document.body.appendChild(sc);} },{rootMargin:'600px'});
-    igObs.observe(igSec);
-  }
   window.addEventListener('hashchange',route); route();
   for (const b of document.querySelectorAll('.copy')) {
     b.addEventListener('click', async () => {
