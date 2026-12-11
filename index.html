@@ -708,11 +708,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .grid>.it img{object-position:50% 22%}
 #f-fashion .grid>.it>button,#f-babybee .grid>.it>button{height:330px}
 @media(max-width:560px){#f-fashion .grid>.it>button,#f-babybee .grid>.it>button{height:210px}}
+.n-voice{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:600 12.5px Inter,sans-serif;color:var(--blue);border:1.5px solid #c9d4f6;border-radius:99px;padding:5px 11px}
+.n-voice[aria-pressed=true]{background:#eef2fc;border-color:var(--blue)}
+.n-voice:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.n-mouth-o{display:none;transform-origin:50px 81px}
+.nitik.speak .n-mouth{display:none}.nitik.speak .n-mouth-o{display:inline;animation:nmouth .22s ease-in-out infinite alternate}
+@keyframes nmouth{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
 </style>
 <footer><div class="wrap"><span class="fl"><span class="mk"><img src="img/mark-ma.png" alt="" width="34" height="34"></span>© Марат Адылбеков</span><span>Lifetime designer · учусь всю жизнь <button type="button" class="n-back" id="nback" hidden>· Позвать Нитика</button></span></div></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="snf" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g id="snfa"><path d="M20 3v34"/><path d="M20 9l-4-4M20 9l4-4M20 31l-4 4M20 31l4 4"/></g><use href="#snfa" transform="rotate(60 20 20)"/><use href="#snfa" transform="rotate(120 20 20)"/></g></symbol></svg>
 <div class="nitik" id="nitik" hidden>
-  <div class="n-bub" id="nbub" role="status" aria-live="polite"><button type="button" class="n-x" id="nx" aria-label="Закрыть подсказку">×</button><b class="n-name">Нитик</b><p id="ntxt"></p><div class="n-act"><button type="button" class="n-next" id="nnext"></button><button type="button" class="n-hide" id="nhide"></button></div></div>
+  <div class="n-bub" id="nbub" role="status" aria-live="polite"><button type="button" class="n-x" id="nx" aria-label="Закрыть подсказку">×</button><b class="n-name">Нитик</b><p id="ntxt"></p><div class="n-act"><button type="button" class="n-next" id="nnext"></button><button type="button" class="n-voice" id="nvoice" aria-pressed="false" hidden></button><button type="button" class="n-hide" id="nhide"></button></div></div>
   <button type="button" class="n-me" id="nme" aria-label="Нитик — помощник по сайту"><svg viewBox="0 0 100 128" aria-hidden="true">
  <defs>
   <linearGradient id="nb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a5cf5"/><stop offset=".6" stop-color="#4a8ff0"/><stop offset="1" stop-color="#5ed3ee"/></linearGradient>
@@ -732,7 +738,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <g class="n-arm-r"><path d="M78 74 q12 2 14 -8" fill="none" stroke="#2b4ee6" stroke-width="4.5" stroke-linecap="round"/></g>
   <g class="n-eyes"><ellipse cx="40" cy="66" rx="6" ry="7.2" fill="#fff"/><ellipse cx="60" cy="66" rx="6" ry="7.2" fill="#fff"/><circle cx="41.2" cy="67.5" r="3.4" fill="#0b1640"/><circle cx="61.2" cy="67.5" r="3.4" fill="#0b1640"/><circle cx="42.4" cy="66" r="1.1" fill="#fff"/><circle cx="62.4" cy="66" r="1.1" fill="#fff"/></g>
   <circle cx="32" cy="78" r="3.6" fill="#ff9fc0" opacity=".55"/><circle cx="68" cy="78" r="3.6" fill="#ff9fc0" opacity=".55"/>
-  <path d="M44 79 q6 6 12 0" fill="none" stroke="#0b1640" stroke-width="2.4" stroke-linecap="round"/>
+  <path class="n-mouth" d="M44 79 q6 6 12 0" fill="none" stroke="#0b1640" stroke-width="2.4" stroke-linecap="round"/><ellipse class="n-mouth-o" cx="50" cy="81" rx="4.2" ry="3.6" fill="#0b1640"/>
   <rect x="14" y="96" width="72" height="12" rx="6" fill="url(#nf)"/>
   <g class="n-feet" fill="#1a3fb8"><ellipse cx="38" cy="113" rx="7" ry="4"/><ellipse cx="62" cy="113" rx="7" ry="4"/></g>
  </g></g>
@@ -855,7 +861,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       contacts:'Вот и финиш! Здесь резюме и контакты Марата. Спасибо, что прошли весь путь.',
       folder:'Вы в папке проектов. Нажмите на фото, чтобы увеличить, а «↑ Все направления» вернёт назад.',
       nyA:'Привет! Я Нитик, и я уже в новогодней шапке. Проведу вас по сайту Марата — и с наступающим Новым годом!', nyB:'Привет! Я Нитик, всё ещё в новогодней шапке. С Новым годом! Проведу вас по сайту Марата.',
-      next:'Дальше ↓', up:'Наверх ↑', hide:'Скрыть', back:'· Позвать Нитика'},
+      next:'Дальше ↓', up:'Наверх ↑', hide:'Скрыть', von:'🔊 Голос вкл.', voff:'🔈 Озвучить', back:'· Позвать Нитика'},
     en: {top:'Hi! I\'m Nitik, a spool with character. I\'ll guide you through Marat\'s site, stitch by stitch.',
       path:'This is Marat\'s path: from the first needle in 2014 to the TV studio. Read it top to bottom, like a seam.',
       awards:'Awards and certificates. Tap any document to see it large.',
@@ -866,7 +872,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       contacts:'The finish line! Marat\'s CV and contacts are here. Thanks for walking the whole path.',
       folder:'You\'re in a project folder. Tap a photo to enlarge it; “↑ All directions” takes you back.',
       nyA:'Hi! I\'m Nitik, already in my New Year hat. I\'ll guide you through Marat\'s site — and happy holidays!', nyB:'Hi! I\'m Nitik, still in my New Year hat. Happy New Year! Let me guide you through Marat\'s site.',
-      next:'Next ↓', up:'To top ↑', hide:'Hide', back:'· Call Nitik'}
+      next:'Next ↓', up:'To top ↑', hide:'Hide', von:'🔊 Voice on', voff:'🔈 Read aloud', back:'· Call Nitik'}
   };
   const ids = ['top','path','awards','learn','works','instagram','skills','contacts'];
   const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
@@ -899,10 +905,41 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     const l = L(); txt.textContent = (key === 'top' && NY) ? l[NYW ? 'nyA' : 'nyB'] : (l[key] || l.top);
     const i = ids.indexOf(cur); nn.textContent = i >= ids.length - 1 ? l.up : l.next; nh.textContent = l.hide; back.textContent = l.back;
     box.classList.add('open', 'talk', 'hop'); setTimeout(() => box.classList.remove('talk', 'hop'), 1600); layout();
-    clearTimeout(timer); if (auto) timer = setTimeout(() => box.classList.remove('open'), 7000);
+    if (typeof vLabel === 'function' && !vb.hidden) vLabel();
+    clearTimeout(timer); if (auto) timer = setTimeout(() => { if (!box.classList.contains('speak')) box.classList.remove('open'); }, von ? 11000 : 7000);
+    speak(txt.textContent);
   };
+  /* voice (browser speech synthesis) */
+  const vb = document.getElementById('nvoice'), SS = window.speechSynthesis;
+  let von = false;
+  try { von = localStorage.getItem('nitik-voice') === 'on'; } catch (e) {}
+  const pickVoice = lang => {
+    const vs = SS.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+    const pref = /google|yandex|milena|yuri|katya|natural|neural|samantha|daniel|premium|enhanced/i;
+    return vs.find(v => pref.test(v.name)) || vs.find(v => v.localService) || vs[0] || null;
+  };
+  const speak = t => {
+    if (!SS || !von) return;
+    SS.cancel();
+    const en = document.documentElement.lang === 'en';
+    const u = new SpeechSynthesisUtterance(t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF↓↑«»—]/gu, ' '));
+    u.lang = en ? 'en-US' : 'ru-RU'; const v = pickVoice(en ? 'en' : 'ru'); if (v) u.voice = v;
+    u.pitch = 1.35; u.rate = 1.05;
+    u.onstart = () => box.classList.add('speak');
+    u.onend = u.onerror = () => box.classList.remove('speak');
+    SS.speak(u);
+  };
+  const vLabel = () => { const l = L(); vb.textContent = von ? l.von : l.voff; vb.setAttribute('aria-pressed', String(von)); };
+  if (SS && 'SpeechSynthesisUtterance' in window) {
+    vb.hidden = false; vLabel(); SS.getVoices(); SS.addEventListener && SS.addEventListener('voiceschanged', () => {});
+    vb.addEventListener('click', () => {
+      von = !von; try { localStorage.setItem('nitik-voice', von ? 'on' : 'off'); } catch (e) {}
+      vLabel(); clearTimeout(timer);
+      if (von) speak(txt.textContent); else { SS.cancel(); box.classList.remove('speak'); }
+    });
+  }
   const show = () => { box.hidden = false; back.hidden = true; corner('r'); };
-  const hide = () => { box.hidden = true; back.hidden = false; box.classList.remove('open'); try { localStorage.setItem('nitik', 'off'); } catch (e) {} };
+  const hide = () => { if (window.speechSynthesis) speechSynthesis.cancel(); box.hidden = true; back.hidden = false; box.classList.remove('open'); try { localStorage.setItem('nitik', 'off'); } catch (e) {} };
   /* drag */
   let drag = null, moved = false;
   me.addEventListener('pointerdown', e => { drag = {dx: e.clientX - x, dy: e.clientY - y, sx: e.clientX, sy: e.clientY}; moved = false; me.setPointerCapture(e.pointerId); });
@@ -915,7 +952,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   const end = () => { if (!drag) return; drag = null; box.classList.remove('drag'); if (moved) { held = Date.now() + 15000; box.classList.add('hop'); setTimeout(() => box.classList.remove('hop'), 700); } };
   me.addEventListener('pointerup', end); me.addEventListener('pointercancel', end);
   me.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; return; } if (box.classList.contains('open')) box.classList.remove('open'); else say(location.hash.startsWith('#f-') ? 'folder' : cur, false); });
-  nx.addEventListener('click', () => box.classList.remove('open'));
+  nx.addEventListener('click', () => { box.classList.remove('open'); if (window.speechSynthesis) speechSynthesis.cancel(); box.classList.remove('speak'); });
   nh.addEventListener('click', hide);
   back.addEventListener('click', () => { try { localStorage.removeItem('nitik'); } catch (e) {} show(); say(cur, true); });
   nn.addEventListener('click', () => {
