@@ -1039,7 +1039,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     const x = c.getContext('2d'); let W = 0, H = 0, dpr = 1, flakes = [], raf = 0;
     const N = () => innerWidth < 600 ? 31 : 63;
     const make = top => ({ x: Math.random() * W, y: top ? -10 - Math.random() * H * 0.3 : Math.random() * H * 0.6,
-      r: 2.2 + Math.random() * 2.6, v: 0.35 + Math.random() * 0.8, a: Math.random() * 6.28, s: 0.4 + Math.random() * 0.8,
+      r: 1.8 + Math.random() * 1.9, v: 0.35 + Math.random() * 0.8, a: Math.random() * 6.28, s: 0.4 + Math.random() * 0.8,
       end: H * (0.45 + Math.random() * 0.5) });
     const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); while (flakes.length < N()) flakes.push(make(false)); flakes.length = N(); };
     const tick = () => {
