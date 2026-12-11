@@ -740,7 +740,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <footer><div class="wrap"><span class="fl"><span class="mk"><img src="img/mark-ma.png" alt="" width="34" height="34"></span>© Марат Адылбеков</span><span>Lifetime designer · учусь всю жизнь <button type="button" class="n-back" id="nback" hidden>· Позвать 007</button></span></div></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="snf" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g id="snfa"><path d="M20 3v34"/><path d="M20 9l-4-4M20 9l4-4M20 31l-4 4M20 31l4 4"/></g><use href="#snfa" transform="rotate(60 20 20)"/><use href="#snfa" transform="rotate(120 20 20)"/></g></symbol></svg>
 <div class="nitik" id="nitik" hidden>
-  <div class="n-bub" id="nbub" role="status" aria-live="polite"><button type="button" class="n-x" id="nx" aria-label="Закрыть подсказку">×</button><b class="n-name">007</b><p id="ntxt"></p><div class="n-act"><button type="button" class="n-next" id="nnext"></button><button type="button" class="n-voice" id="nvoice" aria-pressed="false" hidden></button><button type="button" class="n-hide" id="nhide"></button></div></div>
+  <div class="n-bub" id="nbub" role="status" aria-live="polite"><button type="button" class="n-x" id="nx" aria-label="Закрыть подсказку">×</button><b class="n-name">007</b><p id="ntxt"></p><div class="n-act"><button type="button" class="n-next" id="nnext"></button><button type="button" class="n-hide" id="nhide"></button></div></div>
   <button type="button" class="n-me" id="nme" aria-label="007 — ИИ-гид по сайту"><svg viewBox="0 0 100 140" aria-hidden="true">
  <defs>
   <linearGradient id="hc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4cc4"/><stop offset=".55" stop-color="#16287a"/><stop offset="1" stop-color="#0b1640"/></linearGradient>
@@ -902,7 +902,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       contacts:'Финиш! Резюме и контакты Марата здесь. Миссия выполнена.',
       folder:'Вы в папке проектов. Нажмите на фото — увеличу. «↑ Все направления» вернёт назад.',
       nyA:'Привет! Я 007, и даже голограммам положена новогодняя шапка. Покажу сайт Марата — и с наступающим!', nyB:'Привет! Я 007, всё ещё в новогодней шапке. С Новым годом! Покажу сайт Марата.',
-      next:'Дальше ↓', up:'Наверх ↑', hide:'Скрыть', von:'🔊 Голос вкл.', voff:'🔈 Озвучить', back:'· Позвать 007'},
+      next:'Дальше ↓', up:'Наверх ↑', hide:'Скрыть', back:'· Позвать 007'},
     en: {top:'Hi! I\'m 007, this site\'s holographic AI guide. I\'ll show you Marat\'s path — keep up.',
       path:'Marat\'s path: from the first needle in 2014 to the TV studio. Read top to bottom — the logic is flawless, I checked.',
       awards:'Awards and certificates. Tap a document and I\'ll zoom in. I\'m the best at that.',
@@ -913,7 +913,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       contacts:'Finish line! Marat\'s CV and contacts are here. Mission complete.',
       folder:'You\'re in a project folder. Tap a photo and I\'ll zoom in. “↑ All directions” takes you back.',
       nyA:'Hi! I\'m 007 — even holograms get a New Year hat. Let me show you Marat\'s site — happy holidays!', nyB:'Hi! I\'m 007, still in my New Year hat. Happy New Year! Let me show you Marat\'s site.',
-      next:'Next ↓', up:'To top ↑', hide:'Hide', von:'🔊 Voice on', voff:'🔈 Read aloud', back:'· Call 007'}
+      next:'Next ↓', up:'To top ↑', hide:'Hide', back:'· Call 007'}
   };
   const ids = ['top','path','awards','learn','works','instagram','skills','contacts'];
   const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
@@ -946,41 +946,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     const l = L(); txt.textContent = (key === 'top' && NY) ? l[NYW ? 'nyA' : 'nyB'] : (l[key] || l.top);
     const i = ids.indexOf(cur); nn.textContent = i >= ids.length - 1 ? l.up : l.next; nh.textContent = l.hide; back.textContent = l.back;
     box.classList.add('open', 'talk', 'hop'); setTimeout(() => box.classList.remove('talk', 'hop'), 1600); layout();
-    if (typeof vLabel === 'function' && !vb.hidden) vLabel();
-    clearTimeout(timer); if (auto) timer = setTimeout(() => { if (!box.classList.contains('speak')) box.classList.remove('open'); }, von ? 11000 : 7000);
-    speak(txt.textContent);
+    clearTimeout(timer); if (auto) timer = setTimeout(() => box.classList.remove('open'), 7000);
   };
-  /* voice (browser speech synthesis) */
-  const vb = document.getElementById('nvoice'), SS = window.speechSynthesis;
-  let von = false;
-  try { von = localStorage.getItem('nitik-voice') === 'on'; } catch (e) {}
-  const pickVoice = lang => {
-    const vs = SS.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
-    const pref = /google|yandex|milena|yuri|katya|natural|neural|samantha|daniel|premium|enhanced/i;
-    return vs.find(v => pref.test(v.name)) || vs.find(v => v.localService) || vs[0] || null;
-  };
-  const speak = t => {
-    if (!SS || !von) return;
-    SS.cancel();
-    const en = document.documentElement.lang === 'en';
-    const u = new SpeechSynthesisUtterance(t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF↓↑«»—]/gu, ' '));
-    u.lang = en ? 'en-US' : 'ru-RU'; const v = pickVoice(en ? 'en' : 'ru'); if (v) u.voice = v;
-    u.pitch = 1.35; u.rate = 1.05;
-    u.onstart = () => box.classList.add('speak');
-    u.onend = u.onerror = () => box.classList.remove('speak');
-    SS.speak(u);
-  };
-  const vLabel = () => { const l = L(); vb.textContent = von ? l.von : l.voff; vb.setAttribute('aria-pressed', String(von)); };
-  if (SS && 'SpeechSynthesisUtterance' in window) {
-    vb.hidden = false; vLabel(); SS.getVoices(); SS.addEventListener && SS.addEventListener('voiceschanged', () => {});
-    vb.addEventListener('click', () => {
-      von = !von; try { localStorage.setItem('nitik-voice', von ? 'on' : 'off'); } catch (e) {}
-      vLabel(); clearTimeout(timer);
-      if (von) speak(txt.textContent); else { SS.cancel(); box.classList.remove('speak'); }
-    });
-  }
   const show = () => { box.hidden = false; back.hidden = true; corner('r'); };
-  const hide = () => { if (window.speechSynthesis) speechSynthesis.cancel(); box.hidden = true; back.hidden = false; box.classList.remove('open'); try { localStorage.setItem('nitik', 'off'); } catch (e) {} };
+  const hide = () => { box.hidden = true; back.hidden = false; box.classList.remove('open'); try { localStorage.setItem('nitik', 'off'); } catch (e) {} };
   /* drag */
   let drag = null, moved = false;
   me.addEventListener('pointerdown', e => { drag = {dx: e.clientX - x, dy: e.clientY - y, sx: e.clientX, sy: e.clientY}; moved = false; me.setPointerCapture(e.pointerId); });
@@ -993,7 +962,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   const end = () => { if (!drag) return; drag = null; box.classList.remove('drag'); if (moved) { held = Date.now() + 15000; box.classList.add('hop'); setTimeout(() => box.classList.remove('hop'), 700); } };
   me.addEventListener('pointerup', end); me.addEventListener('pointercancel', end);
   me.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; return; } if (box.classList.contains('open')) box.classList.remove('open'); else say(location.hash.startsWith('#f-') ? 'folder' : cur, false); });
-  nx.addEventListener('click', () => { box.classList.remove('open'); if (window.speechSynthesis) speechSynthesis.cancel(); box.classList.remove('speak'); });
+  nx.addEventListener('click', () => box.classList.remove('open'));
   nh.addEventListener('click', hide);
   back.addEventListener('click', () => { try { localStorage.removeItem('nitik'); } catch (e) {} show(); say(cur, true); });
   nn.addEventListener('click', () => {
