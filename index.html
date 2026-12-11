@@ -1068,10 +1068,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     const tick = () => {
       x.clearRect(0, 0, W, H);
       for (const f of flakes) {
-        f.y += f.v; f.a += 0.012; f.x += Math.sin(f.a) * f.s * 0.35;
+        f.y += f.v; f.a += 0.012; f.x += Math.sin(f.a) * f.s * 0.12;
         const k = f.y / f.end, al = k < 0.15 ? k / 0.15 : k > 0.7 ? Math.max(0, (1 - k) / 0.3) : 1;
         if (k >= 1 || f.x < -10 || f.x > W + 10) { Object.assign(f, make(true)); continue; }
-        const R = f.r; x.save(); x.translate(f.x, f.y); x.rotate(f.a * 0.6);
+        const R = f.r; x.save(); x.translate(f.x, f.y);
         x.lineCap = 'round'; x.beginPath();
         for (let i = 0; i < 6; i++) { const t = i * 1.0472, cx = Math.cos(t), sy = Math.sin(t);
           x.moveTo(0, 0); x.lineTo(cx * R, sy * R);
