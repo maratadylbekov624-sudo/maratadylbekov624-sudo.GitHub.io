@@ -735,6 +735,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @keyframes n7wavel{0%,100%{transform:rotate(0)}50%{transform:rotate(24deg)}}
 @media (prefers-reduced-motion:reduce){.n-body,.n-spin,.n-rib,.n-scan,.n-halo,.nitik.hop .n-body,.nitik.walk .n-body{animation:none!important}}
 .n-me{filter:drop-shadow(0 0 6px #5ed3ee88) drop-shadow(0 8px 14px #0a1f6b33)}
+.n-arm-r{transform-origin:63px 68px}.n-arm-l{transform-origin:37px 68px}.n-eyes{transform-origin:50px 41px}.n-mouth-o{transform-box:view-box;transform-origin:50px 51px}
 </style>
 <footer><div class="wrap"><span class="fl"><span class="mk"><img src="img/mark-ma.png" alt="" width="34" height="34"></span>© Марат Адылбеков</span><span>Lifetime designer · учусь всю жизнь <button type="button" class="n-back" id="nback" hidden>· Позвать 007</button></span></div></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="snf" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g id="snfa"><path d="M20 3v34"/><path d="M20 9l-4-4M20 9l4-4M20 31l-4 4M20 31l4 4"/></g><use href="#snfa" transform="rotate(60 20 20)"/><use href="#snfa" transform="rotate(120 20 20)"/></g></symbol></svg>
@@ -742,33 +743,45 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="n-bub" id="nbub" role="status" aria-live="polite"><button type="button" class="n-x" id="nx" aria-label="Закрыть подсказку">×</button><b class="n-name">007</b><p id="ntxt"></p><div class="n-act"><button type="button" class="n-next" id="nnext"></button><button type="button" class="n-voice" id="nvoice" aria-pressed="false" hidden></button><button type="button" class="n-hide" id="nhide"></button></div></div>
   <button type="button" class="n-me" id="nme" aria-label="007 — ИИ-гид по сайту"><svg viewBox="0 0 100 140" aria-hidden="true">
  <defs>
-  <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ed3ee"/><stop offset=".55" stop-color="#3f7ff0"/><stop offset="1" stop-color="#2b4ee6"/></linearGradient>
-  <linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a8ff0" stop-opacity=".8"/><stop offset="1" stop-color="#5ed3ee" stop-opacity="0"/></linearGradient>
-  <linearGradient id="hh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6df0"/><stop offset="1" stop-color="#14309a"/></linearGradient>
+  <linearGradient id="hc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4cc4"/><stop offset=".55" stop-color="#16287a"/><stop offset="1" stop-color="#0b1640"/></linearGradient>
+  <linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7ff0" stop-opacity=".75"/><stop offset="1" stop-color="#5ed3ee" stop-opacity="0"/></linearGradient>
+  <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3ecff"/></linearGradient>
+  <linearGradient id="hh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#dfe7ff"/><stop offset="1" stop-color="#a9bdf7"/></linearGradient>
+  <linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3fb8"/><stop offset=".6" stop-color="#2fa6e8"/><stop offset="1" stop-color="#7fe3f5"/></linearGradient>
   <linearGradient id="hr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5ed3ee"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#7fa6ff"/></linearGradient>
   <linearGradient id="nh" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1a3fb8"/><stop offset=".6" stop-color="#2f6df0"/><stop offset="1" stop-color="#5ed3ee"/></linearGradient>
+  <linearGradient id="pin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#9aa6c6"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
   <radialGradient id="hglow"><stop offset="0" stop-color="#5ed3ee" stop-opacity=".7"/><stop offset="1" stop-color="#5ed3ee" stop-opacity="0"/></radialGradient>
  </defs>
  <ellipse class="n-sh" cx="50" cy="133" rx="24" ry="5" fill="url(#hglow)"/>
  <g class="n-flip" style="transform-origin:50px 70px"><g class="n-body"><g class="n-spin">
-  <path class="n-rib" d="M30 94 C 14 70, 16 46, 30 60 C 40 70, 44 64, 50 56 C 56 64, 60 70, 70 60 C 84 46, 86 70, 70 94" fill="none" stroke="url(#hr)" stroke-width="3.2" stroke-linecap="round" opacity=".8"/>
-  <path d="M36 94 Q50 102 64 94 L57 126 Q50 131 43 126 Z" fill="url(#hb)"/>
-  <path d="M62 22 C 84 18, 88 44, 74 62 C 78 44, 72 32, 62 31 Z" fill="url(#hh)"/>
-  <g class="n-arm-l"><path d="M39 67 q-11 7 -13 17" fill="none" stroke="url(#hg)" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="85" r="2.6" fill="#eaf6ff"/></g>
-  <g class="n-arm-r"><path d="M61 67 q11 7 13 17" fill="none" stroke="url(#hg)" stroke-width="5" stroke-linecap="round"/><circle cx="74" cy="85" r="2.6" fill="#eaf6ff"/></g>
-  <path d="M38 64 Q50 57 62 64 L66 94 Q50 104 34 94 Z" fill="url(#hg)"/>
-  <path d="M44 66 L50 76 L56 66" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M40 86 Q50 91 60 86" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/>
-  <rect x="46" y="52" width="8" height="8" rx="3" fill="#dcefff"/>
-  <circle cx="50" cy="39" r="17" fill="#eaf6ff"/>
-  <path d="M33 39 C 31 20, 46 15, 56 17 C 67 19, 70 30, 67 41 C 63 33, 57 28, 49 30 C 43 31, 37 34, 33 39 Z" fill="url(#hh)"/>
-  <path d="M33 37 C 30 47, 32 55, 37 59 C 35 51, 35 45, 36 39 Z" fill="url(#hh)"/>
-  <g class="n-eyes"><ellipse cx="43.5" cy="42" rx="3.6" ry="4.6" fill="#2457e6"/><ellipse cx="57" cy="42" rx="3.6" ry="4.6" fill="#2457e6"/><circle cx="44.7" cy="40.4" r="1.3" fill="#fff"/><circle cx="58.2" cy="40.4" r="1.3" fill="#fff"/></g>
-  <circle cx="39.5" cy="48" r="2.6" fill="#ff9fc0" opacity=".5"/><circle cx="61" cy="48" r="2.6" fill="#ff9fc0" opacity=".5"/>
-  <path class="n-mouth" d="M46.5 49.5 q3.5 3 7 0" fill="none" stroke="#14309a" stroke-width="1.8" stroke-linecap="round"/><ellipse class="n-mouth-o" cx="50" cy="51" rx="2.6" ry="2.4" fill="#14309a"/>
-  <g class="n-scan" stroke="#fff" stroke-width=".7" opacity=".14"><path d="M28 48H72M28 56H72M30 72H70M30 80H70M32 88H68M36 100H64M40 110H60"/></g>
-  <ellipse class="n-halo" cx="50" cy="13" rx="13" ry="3.6" fill="none" stroke="#5ed3ee" stroke-width="2.2"/>
-  <g class="n-hat"><path d="M34 25 C 37 8, 55 2, 67 7 C 74 10, 78 16, 79 22 C 73 17, 67 16, 63 18 C 65 20, 66 22, 66 25 Z" fill="url(#nh)"/><rect x="31" y="22" width="38" height="7" rx="3.5" fill="#fff"/><circle cx="79" cy="22" r="4" fill="#fff"/><circle cx="48" cy="14" r="1" fill="#fff"/><circle cx="58" cy="10" r=".9" fill="#fff"/></g>
+  <path class="n-rib" d="M28 96 C 12 72, 14 48, 28 62 C 38 72, 44 66, 50 58 C 56 66, 62 72, 72 62 C 86 48, 88 72, 72 96" fill="none" stroke="url(#hr)" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <path d="M34 96 Q50 106 66 96 L57 128 Q50 133 43 128 Z" fill="url(#hb)"/>
+  <g class="n-arm-l"><path d="M37 68 q-10 9 -11 19" fill="none" stroke="url(#hc)" stroke-width="6.5" stroke-linecap="round"/><circle cx="26" cy="88" r="2.8" fill="#f1f6ff"/></g>
+  <g class="n-arm-r"><path d="M63 68 q10 9 11 19" fill="none" stroke="url(#hc)" stroke-width="6.5" stroke-linecap="round"/><circle cx="74" cy="88" r="2.8" fill="#f1f6ff"/></g>
+  <path d="M35 65 Q50 60 65 65 L69 97 Q50 107 31 97 Z" fill="url(#hc)"/>
+  <path d="M46 64 L50 76 L54 64 Z" fill="#0b1236"/>
+  <path d="M42 63 L49 79 L39 73 Z" fill="#3a5fd8"/><path d="M58 63 L51 79 L61 73 Z" fill="#3a5fd8"/>
+  <path d="M42 63 L49 79" stroke="#5ed3ee" stroke-opacity=".7" stroke-width=".8"/><path d="M58 63 L51 79" stroke="#5ed3ee" stroke-opacity=".7" stroke-width=".8"/>
+  <path d="M58.5 82 l2 -2.5 l2 2.5 l-2 2.5 Z" fill="url(#pin)"/>
+  <path d="M43 59 Q50 56 57 59 L57 65 Q50 67 43 65 Z" fill="#0e1a4a"/>
+  <rect x="46.5" y="54" width="7" height="6" rx="2" fill="#e3ecff"/>
+  <path d="M30 43 C 26 22, 42 10, 54 11 C 70 12, 76 28, 70 45 C 68 37, 65 31, 61 29 L 39 29 C 35 33, 32 37, 30 43 Z" fill="#a9bdf7"/>
+  <path d="M35 36 C 35 50, 42 58, 50 60 C 58 58, 65 50, 65 36 C 65 24, 57 19, 50 19 C 43 19, 35 24, 35 36 Z" fill="url(#hs)"/>
+  <path d="M58 52 C 61 49, 64 44, 65 38 L 65 46 C 63 51, 60 55, 55 58 Z" fill="#c9d6fb" opacity=".6"/>
+  <path d="M33 36 L 37 21 L 41 29 L 44.5 17 L 49.5 28 L 54 16 L 57 28 L 62 19 L 63.5 30 L 68 25 L 67 37 C 62 30, 56 27, 50 27 C 43 27, 37 30, 33 36 Z" fill="url(#hh)"/>
+  <path d="M35 33 L 31.5 50 L 37.5 42 Z" fill="url(#hh)"/><path d="M65 33 L 68.5 50 L 62.5 42 Z" fill="#c3d1fa"/>
+  <path d="M44 21 L 47 26 M 53 19 L 55 25" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".9"/>
+  <path d="M39 33 L 47 34.2 M 53 34.2 L 61 33" stroke="#14309a" stroke-width="1.5" stroke-linecap="round"/>
+  <g class="n-eyes">
+   <path d="M39.6 37.8 Q 44 35.6 48.4 38" fill="none" stroke="#0b1640" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="44" cy="41" rx="3.1" ry="3.9" fill="url(#hi)"/><circle cx="44" cy="41.4" r="1.4" fill="#0b1640"/><circle cx="45.2" cy="39.6" r="1.1" fill="#fff"/>
+   <path d="M51.6 38 Q 56 35.6 60.4 37.8" fill="none" stroke="#0b1640" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="56" cy="41" rx="3.1" ry="3.9" fill="url(#hi)"/><circle cx="56" cy="41.4" r="1.4" fill="#0b1640"/><circle cx="57.2" cy="39.6" r="1.1" fill="#fff"/>
+  </g>
+  <path d="M50.3 44.5 l -0.9 2.6 l 1.4 0.3" fill="none" stroke="#9fb0dd" stroke-width=".9" stroke-linecap="round"/>
+  <path class="n-mouth" d="M47 50.6 q 3 1.6 6.4 -0.8" fill="none" stroke="#14309a" stroke-width="1.5" stroke-linecap="round"/><ellipse class="n-mouth-o" cx="50" cy="51" rx="2.2" ry="2" fill="#14309a"/>
+  <path d="M34.6 38 q -1.6 7 4.2 10.4" fill="none" stroke="#5ed3ee" stroke-width="1.2" stroke-linecap="round"/><circle cx="39.2" cy="48.6" r="1.2" fill="#5ed3ee"/><rect x="32.6" y="35.2" width="3.2" height="5.6" rx="1.4" fill="#2f6df0"/>
+  <g class="n-scan" stroke="#fff" stroke-width=".7" opacity=".12"><path d="M28 46H72M30 70H70M30 78H70M32 86H68M34 94H66M36 104H64M40 114H60"/></g>
+  <g class="n-hat"><path d="M33 23 C 36 6, 55 0, 67 5 C 74 8, 78 14, 79 20 C 73 15, 67 14, 63 16 C 65 18, 66 20, 66 23 Z" fill="url(#nh)"/><rect x="30" y="20" width="40" height="7" rx="3.5" fill="#fff"/><circle cx="79" cy="20" r="4" fill="#fff"/><circle cx="48" cy="12" r="1" fill="#fff"/><circle cx="58" cy="8" r=".9" fill="#fff"/></g>
  </g></g></g>
 </svg></button>
 </div>
